@@ -144,7 +144,7 @@ Please cite our work if you find it useful/helpful:
 pytskit is developed by researchers at:
 
 <p align="center">
-<a href="https://www.auth.gr/en/"><img src="assets/AUTH_banner_logo.webp" width="300" alt="Aristotle University of Thessaloniki"></a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <a href="https://www.osu.edu/"><img src="assets/Ohio_State_University_seal_logo.svg" width="110" alt="The Ohio State University"></a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://www.auth.gr/en/"><img src="assets/AUTH_banner_logo.webp" width="300" alt="Aristotle University of Thessaloniki"></a>
 </p>

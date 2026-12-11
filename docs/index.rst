@@ -237,8 +237,8 @@ pytskit is developed by researchers at:
 .. raw:: html
 
    <div class="tk-affiliations">
-     <a href="https://www.auth.gr/en/" title="Aristotle University of Thessaloniki"><img src="_static/logos/auth.webp" alt="Aristotle University of Thessaloniki" class="tk-auth dark-light"></a>
      <a href="https://www.osu.edu/" title="The Ohio State University"><img src="_static/logos/osu.svg" alt="The Ohio State University" class="tk-osu dark-light"></a>
+     <a href="https://www.auth.gr/en/" title="Aristotle University of Thessaloniki"><img src="_static/logos/auth.webp" alt="Aristotle University of Thessaloniki" class="tk-auth dark-light"></a>
    </div>
 
 .. toctree::
