@@ -1,0 +1,7 @@
+{
+    "n_classes": 7,
+    "sequencelength": 100,
+    "parameter_number_of_layer_list": null,
+    "few_shot": false,
+    "epochs": 4000
+}

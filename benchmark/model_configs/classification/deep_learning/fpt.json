@@ -1,0 +1,4 @@
+{
+    "n_epochs": 500,
+    "batch_size": 4
+}

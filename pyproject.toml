@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytskit"
+version = "0.1.0a2"
+description = "pytskit: a comprehensive time-series toolkit"
+readme = "README_PYPI.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "pytskit contributors" }]
+keywords = ["time series", "classification", "clustering", "anomaly detection", "forecasting", "distance measures"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Declare the dynamic dependencies 
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+# Development dependencies
+dev = [
+  "pytest",
+  "build",
+  "twine",
+]
+
+[project.urls]
+Homepage = "https://github.com/thedatumorg/pytskit"
+Documentation = "https://thedatumorg.github.io/pytskit/"
+Source = "https://github.com/thedatumorg/pytskit"
+Issues = "https://github.com/thedatumorg/pytskit/issues"
+Changelog = "https://github.com/thedatumorg/pytskit/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pytskit*"]
+
+# Non-Python files needed at runtime (datasets and checkpoints are left out on purpose)
+[tool.setuptools.package-data]
+"pytskit.forecasting" = ["LICENSE"]
+"pytskit.forecasting.TSB_FCST" = ["configs/*.json"]
+
+# Dynamic dependencies
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

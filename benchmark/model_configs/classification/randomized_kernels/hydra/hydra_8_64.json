@@ -1,0 +1,6 @@
+{
+    "n_kernels":8,
+    "n_groups":64,
+    "random_state":0,
+    "classifier_type":"linear"
+}

@@ -1,0 +1,10 @@
+{
+    "distance":"shape_dtw_ndim",
+    "metric_type":"dissimilarity",
+    "metric_params":{
+	"shape_descriptor_function":"paa",
+	"constraint":null,
+        "fast":true,
+        "dtw_mode":"dependent"
+    }
+}

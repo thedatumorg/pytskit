@@ -1,0 +1,7 @@
+{
+    "input_dim": 128,
+    "nclusters":null,
+    "learning_rate": 0.0005,
+    "epochs": 500,
+    "batch_size": 32
+} 

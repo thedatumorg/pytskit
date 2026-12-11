@@ -1,0 +1,13 @@
+{
+    "distance":"shape_dtw",
+    "metric_type":"dissimilarity",
+    "metric_params":{
+        "mode":"dependent",
+        "constraint":null,
+        "fast":true,
+        "shape_descriptor_function":"paa",
+        "descriptor_params":{
+            "n_intervals":5
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "distance":"shape_dtw",
+    "metric_type":"dissimilarity",
+    "metric_params":{
+        "l":30,
+        "mode":"dependent",
+        "constraint":null,
+        "fast":true
+    }
+}

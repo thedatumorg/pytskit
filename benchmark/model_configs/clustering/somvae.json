@@ -1,0 +1,12 @@
+{
+    "input_channels": 1,
+    "latent_dim": 64,
+    "som_dim": [8, 8],
+    "learning_rate": 0.0005,
+    "alpha": 1.0,
+    "beta": 0.9,
+    "gamma": 1.8,
+    "tau": 1.4,
+    "epochs": 500,
+    "batch_size": 32
+} 

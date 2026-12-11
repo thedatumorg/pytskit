@@ -1,0 +1,15 @@
+{
+    "window_size":60,
+    "word_size":0.40,
+    "n_bins":5,
+    "strategy":"normal",
+    "numerosity_reduction":true,
+    "window_step":1,
+    "threshold_std":0.01,
+    "norm_mean":true,
+    "norm_std":true,
+    "use_idf":true,
+    "smooth_idf":false,
+    "sublinear_tf":true,
+    "overlapping":true
+}

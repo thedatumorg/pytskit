@@ -1,0 +1,5 @@
+sphinx>=8.1,<10
+pydata-sphinx-theme>=0.16
+sphinx-autodoc-typehints>=2.5
+sphinx-design>=0.6
+sphinx-copybutton>=0.5.2

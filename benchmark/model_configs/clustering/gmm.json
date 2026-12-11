@@ -1,0 +1,5 @@
+{
+    "covariance_type": "full",
+    "max_iter": 200,
+    "random_state": 0
+} 

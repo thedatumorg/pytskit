@@ -1,0 +1,25 @@
+*.pyc
+*.nbc
+*.nbi
+*.out
+.DS_Store
+checkpoints/*
+__pycache__/
+Experiments/
+experiments/
+/data/
+local_scripts/
+experiments_**/
+docs/_build/
+docs/api/generated/
+test**.py
+!/tests/*.py
+lightning_logs/
+output/
+*.ckpt
+*.egg-info/
+.env
+dist/
+# datasets are downloaded, not stored in the repository (see benchmark/download_data.py)
+pytskit/forecasting/Datasets/*
+!pytskit/forecasting/Datasets/README.md

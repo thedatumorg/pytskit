@@ -1,0 +1,12 @@
+{
+  "estimator": null,
+  "augmentation_list": ["basepoint", "addtime"],
+  "window_name": "dyadic",
+  "window_depth": 3,
+  "window_length": null,
+  "window_step": null,
+  "rescaling": null,
+  "sig_tfm": "signature",
+  "depth": 4,
+  "random_state": null
+}

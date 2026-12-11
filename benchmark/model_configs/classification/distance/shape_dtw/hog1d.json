@@ -1,0 +1,15 @@
+{
+    "distance":"shape_dtw",
+    "metric_type":"dissimilarity",
+    "metric_params":{
+        "mode":"dependent",
+        "constraint":null,
+        "fast":true,
+        "shape_descriptor_function":"hog1d",
+        "descriptor_params":{
+            "n_intervals":2,
+            "n_bins":8,
+            "scaling_factor":0.1
+        }
+    }
+}

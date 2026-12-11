@@ -1,0 +1,12 @@
+{
+    
+      "random_state": 42,
+      "n_estimators": 100,
+      "distance_measure": "dtw",
+      "max_depth": 10,
+      "verbosity": 0,
+      "n_stump_evaluations": 5
+      
+    
+    
+    }

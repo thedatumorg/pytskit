@@ -1,0 +1,9 @@
+{
+    "distance":"shape_dtw_ndim",
+    "metric_type":"dissimilarity",
+    "metric_params":{
+	"constraint":null,
+        "fast":true,
+        "dtw_mode":"dependent"
+    }
+}

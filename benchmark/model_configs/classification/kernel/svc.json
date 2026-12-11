@@ -1,0 +1,11 @@
+{
+    "C": 1,
+    "shrinking": true,
+    "probability": false,
+    "tol":1e-3,
+    "cache_size": 200,
+    "verbose": false,
+    "max_iter": -1,
+    "decision_function_shape": "ovr",
+    "break_ties": false
+}

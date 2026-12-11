@@ -1,0 +1,14 @@
+{
+    "n_classes": 2,
+    "hidden_size": 100,
+    "rnn_layers": 1,
+    "bidirectional": false,
+    "rnn_dropout": 0.8,
+    "fc_dropout": 0.5,
+    "conv_layers": [128, 256, 128],
+    "kernel_sizes": [7, 5, 3],
+    "se_ratio": 0,
+    "epochs": 4000,
+    "shuffle": true
+}
+

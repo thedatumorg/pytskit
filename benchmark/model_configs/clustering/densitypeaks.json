@@ -1,0 +1,8 @@
+{
+  "dc": null,
+  "gauss_cutoff": true,
+  "threshold_metric": "median",
+  "density_threshold": null,
+  "distance_threshold": null,
+  "anormal": true
+} 

@@ -1,0 +1,6 @@
+{
+    "loss_fn":"none",
+    "n_classes": 10,  
+    "dropout": 0.1,
+    "epochs": 1000
+}

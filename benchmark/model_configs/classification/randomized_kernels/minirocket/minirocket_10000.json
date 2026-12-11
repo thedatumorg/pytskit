@@ -1,0 +1,5 @@
+{
+    "n_kernels":10000,
+    "max_dilations_per_kernel":32,
+    "random_state":0
+}

@@ -1,0 +1,8 @@
+{
+    "distance":"dtw",
+    "metric_type":"dissimilarity",
+    "metric_params":{
+        "constraint":null,
+        "fast":true
+    }
+}

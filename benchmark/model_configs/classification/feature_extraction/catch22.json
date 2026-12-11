@@ -1,0 +1,7 @@
+{
+  "outlier_norm": false,
+  "replace_nans": true,
+  "estimator": null,
+  "n_jobs": 1,
+  "random_state": null
+}

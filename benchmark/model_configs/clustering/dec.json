@@ -1,0 +1,11 @@
+{
+    "model_name": "DECCluster",
+    "n_clusters": null,
+    "hidden_dims": [500, 500, 2000, 10],
+    "learning_rate": 0.001,
+    "epochs": 200,
+    "batch_size": 256,
+    "alpha": 1.0,
+    "optimizer": "adam",
+    "pretrain_epochs": 100
+} 

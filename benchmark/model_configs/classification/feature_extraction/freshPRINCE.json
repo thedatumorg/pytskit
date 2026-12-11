@@ -1,0 +1,7 @@
+{
+    "default_fc_parameters":"comprehensive",
+    "n_estimators":200,
+    "save_transformed_data":false,
+    "verbose":0,
+    "n_jobs":1
+}

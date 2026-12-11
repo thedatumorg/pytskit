@@ -1,0 +1,5 @@
+{
+    "damping": 0.5,
+    "max_iter": 200,
+    "random_state": 0
+} 

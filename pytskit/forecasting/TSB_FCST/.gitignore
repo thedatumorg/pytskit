@@ -1,0 +1,30 @@
+# Used so version control ignores the following files:
+.csv
+
+.keras
+
+.h5
+
+.npy
+
+**/__pycache__/
+
+# exclude everything
+experiments**/*
+
+**testbed**
+
+# exception to the rule
+!experiments/.gitkeep 
+
+**.log
+
+*.pt
+!tabpfn_col_embedding.pt
+
+**.ckpt
+
+cabinet**
+
+/AutogluonModels
+forecasting

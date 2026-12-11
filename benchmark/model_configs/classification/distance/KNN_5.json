@@ -1,0 +1,8 @@
+{
+    "n_neighbors": 5,
+    "weights":"uniform",
+    "algorithm":"brute",
+    "distance":"euclidean",
+    "pass_train_distances": false,
+    "leaf_size": 30
+}

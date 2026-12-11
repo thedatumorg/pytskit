@@ -1,0 +1,11 @@
+{"k": 1,
+"method":"SINK_compressed",
+"representation": null,
+"use_exact_rep" : false,
+"pq_method":false,
+"Ks": null,
+"M" :null,
+"k_compression": -1,
+"e":1, 
+"gamma_val":0.5
+}

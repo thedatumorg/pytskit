@@ -1,0 +1,7 @@
+{
+    "activation":"linear",
+    "kernel_size":40,
+    "n_filters":64,
+    "bottleneck_size":64,
+    "epochs":5000
+}

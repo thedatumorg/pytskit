@@ -1,0 +1,12 @@
+    {
+        "anova":true,
+        "variance":false,
+        "bigrams":true,
+        "window_inc":2,
+        "alphabet_size":4,
+        "use_first_order_differences":true,
+        "feature_selection":"chi2",
+        "p_threshold":0.05,
+        "support_probabilities":true,
+        "n_jobs":1
+    }

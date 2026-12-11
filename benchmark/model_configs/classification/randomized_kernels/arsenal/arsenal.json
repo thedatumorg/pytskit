@@ -1,0 +1,5 @@
+{
+  "n_kernels": 10000,
+  "classifier_type": "linear",
+  "random_state": 42
+}

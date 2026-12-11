@@ -1,0 +1,9 @@
+{
+    "nkiter": 9,
+    "ratio_n_shapelets": 10,
+    "shapelet_length_ratios": [0.15, 0.3, 0.45],
+    "print_loss_every": 1000,
+    "ada_grad": true,
+    "niter": 1000,
+    "print_approx_loss": true
+} 

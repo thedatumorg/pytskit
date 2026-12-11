@@ -1,0 +1,13 @@
+{
+    "threshold": 0.92,
+    "max_ensemble_size": 500,
+    "max_win_len_prop": 1,
+    "min_window": 10,
+    "sp_levels": 3,
+    "norm": false,
+    "alphabet_size": 4,
+    "save_words": true,
+    "use_boss_distance": true,
+    "feature_selection": "none",
+    "random_state": 47
+}

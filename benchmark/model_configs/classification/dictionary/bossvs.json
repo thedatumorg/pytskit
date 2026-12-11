@@ -1,0 +1,15 @@
+{
+    "word_size":4,
+    "n_bins":4,
+    "window_size":30,
+    "window_step":1,
+    "anova":true,
+    "drop_sum":false,
+    "norm_mean":false,
+    "norm_std":false,
+    "strategy":"quantile",
+    "numerosity_reduction":true,
+    "use_idf":true,
+    "smooth_idf":false,
+    "sublinear_tf":true
+}

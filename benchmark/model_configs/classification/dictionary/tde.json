@@ -1,0 +1,14 @@
+{
+    "n_parameter_samples": 250,
+    "max_ensemble_size": 50,
+    "max_win_len_prop": 1,
+    "min_window": 10,
+    "randomly_selected_params": 50,
+    "bigrams": null,
+    "dim_threshold":0.85,
+    "max_dims":20,
+    "time_limit_in_minutes":0.0,
+    "typed_dict":true,
+    "save_train_predictions":false,
+    "n_jobs":1
+}

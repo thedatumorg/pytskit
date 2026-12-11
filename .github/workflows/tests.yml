@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the CPU build of PyTorch (much smaller than the default one)
+        run: |
+          grep -E "^torch(vision|audio)?==" requirements.txt > torch-requirements.txt
+          pip install --no-cache-dir -r torch-requirements.txt --index-url https://download.pytorch.org/whl/cpu
+      - name: Install pytskit
+        run: pip install --no-cache-dir -e . pytest
+      - name: Run the tests
+        run: python -m pytest tests -q

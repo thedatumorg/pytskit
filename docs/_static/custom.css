@@ -1,0 +1,202 @@
+/* pytskit documentation styling, on top of the PyData theme.
+   Colours come from the pytskit logo: blue -> teal -> green, with an amber accent. */
+
+:root {
+  --tk-blue: #2f5fb3;
+  --tk-cyan: #2b8fb8;
+  --tk-teal: #1f9e89;
+  --tk-green: #6fae3a;
+  --tk-amber: #f0a93b;
+  --tk-coral: #e0703a;
+  --tk-gradient: linear-gradient(90deg, var(--tk-blue), var(--tk-teal) 55%, var(--tk-green));
+}
+
+/* names used below, mapped to the theme's light and dark palettes */
+html {
+  --color-foreground-primary: var(--pst-color-text-base);
+  --color-foreground-secondary: var(--pst-color-text-muted);
+  --color-foreground-muted: var(--pst-color-text-muted);
+  --color-background-primary: var(--pst-color-background);
+  --color-background-secondary: var(--pst-color-surface);
+  --color-background-border: var(--pst-color-border);
+}
+html[data-theme="light"] {
+  --pst-color-primary: #2f5fb3; --pst-color-secondary: #1f9e89;
+  --pst-color-link: #2f5fb3; --pst-color-link-hover: #1f7f8f;
+  --pst-color-inline-code-links: #1f7f8f; --pst-color-border: #dfe4ea;
+}
+html[data-theme="dark"] {
+  --pst-color-primary: #7fb2f0; --pst-color-secondary: #5cc8b4;
+  --pst-color-link: #7fb2f0; --pst-color-link-hover: #5cc8b4;
+  --pst-color-inline-code-links: #5cc8b4;
+  --tk-blue: #5b8fe0; --tk-cyan: #45b0d8;
+}
+
+.navbar-brand .title { font-weight: 700; font-size: 1.3rem; }
+
+/* tables of models: full width, one line per model */
+table.autosummary { width: 100%; }
+table.autosummary td:first-child { white-space: nowrap; width: 20rem; }
+
+/* jump links at the top of the long API pages */
+nav.contents.tk-jump { margin: 1.2rem 0; border: 0; padding: 0; background: none; box-shadow: none !important; }
+.tk-jump ul { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.tk-jump li { margin: 0; }
+.tk-jump li p { margin: 0; }
+.tk-jump a {
+  display: inline-block; padding: 0.2rem 0.75rem; border-radius: 999px; font-size: 0.85rem;
+  text-decoration: none; border: 1px solid var(--color-background-border);
+  background: var(--color-background-secondary);
+}
+.tk-jump a:hover { border-color: var(--tk-teal); }
+
+/* ---- landing page ------------------------------------------------------- */
+
+/* the page title is replaced by the hero */
+article:has(.tk-hero) > section > h1:first-child { display: none; }
+
+/* give the landing page more room than an ordinary article */
+.bd-main .bd-content .bd-article-container:has(.tk-hero) { max-width: 72rem; }
+
+.tk-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  margin: 0.5rem 0 1.5rem;
+  padding: 2.6rem 1.5rem 2.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-background-border);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(47, 95, 179, 0.10), transparent 60%),
+    radial-gradient(ellipse at 90% 100%, rgba(111, 174, 58, 0.12), transparent 55%),
+    var(--color-background-primary);
+}
+.tk-hero > :not(.tk-hero-wave) { position: relative; }
+.tk-hero-wave {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 55%;
+  fill: none; stroke: var(--tk-teal); stroke-width: 2; opacity: 0.16;
+}
+.tk-hero-wave .tk-wave-2 { stroke: var(--tk-blue); opacity: 0.7; }
+.tk-hero-mark { width: 84px; height: 84px; margin: 0 auto 0.3rem; display: block; }
+.tk-wordmark {
+  font-size: 3.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05;
+  display: inline-block; margin: 0; background: var(--tk-gradient);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tk-tagline {
+  margin: 0.2rem 0 0.9rem; font-size: 1.05rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-foreground-secondary);
+}
+.tk-lead {
+  max-width: 38rem; margin: 0 auto 1.2rem; font-size: 1.05rem;
+  color: var(--color-foreground-secondary);
+}
+.tk-lead b { color: var(--color-foreground-primary); }
+.tk-install {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
+  margin: 0 auto 1.3rem; padding: 0.6rem 1rem; border-radius: 0.5rem;
+  font-family: var(--pst-font-family-monospace); font-size: 0.85rem; text-align: left;
+  background: var(--color-background-secondary); border: 1px solid var(--color-background-border);
+}
+.tk-install i { font-style: normal; color: var(--tk-teal); margin-right: 0.4rem; user-select: none; }
+.tk-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.tk-btn {
+  padding: 0.5rem 1.2rem; border-radius: 0.5rem; font-weight: 600;
+  text-decoration: none !important; color: var(--color-foreground-primary) !important;
+  border: 1px solid var(--color-background-border); background: var(--color-background-primary);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.tk-btn:hover { border-color: var(--tk-teal); transform: translateY(-1px); }
+.tk-btn-primary { border: none; color: #fff !important; background: var(--tk-gradient); }
+
+/* task colours, used by the mix bar, the cards and the legend */
+.tk-c-cls  { --tk-c: var(--tk-blue); }
+.tk-c-clu  { --tk-c: var(--tk-cyan); }
+.tk-c-ad   { --tk-c: var(--tk-coral); }
+.tk-c-fc   { --tk-c: var(--tk-teal); }
+.tk-c-dist { --tk-c: var(--tk-green); }
+.tk-c-tr   { --tk-c: var(--tk-amber); }
+
+/* 272 algorithms by task */
+.tk-mix { margin: 0 0 2rem; }
+.tk-mix-head { font-size: 0.95rem; color: var(--color-foreground-secondary); margin-bottom: 0.45rem; }
+.tk-mix-head b { font-size: 1.5rem; color: var(--color-foreground-primary); margin-right: 0.25rem; }
+.tk-mix-bar { display: flex; gap: 3px; height: 0.8rem; border-radius: 999px; overflow: hidden; }
+.tk-mix-bar a { background: var(--tk-c); transition: opacity 0.15s; }
+.tk-mix-bar:hover a { opacity: 0.55; }
+.tk-mix-bar a:hover { opacity: 1; }
+.tk-mix-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.55rem; font-size: 0.85rem; }
+.tk-mix-legend span { color: var(--color-foreground-secondary); }
+.tk-mix-legend span::before {
+  content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 2px;
+  margin-right: 0.35rem; background: var(--tk-c);
+}
+
+.tk-mix-note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--color-foreground-secondary); }
+
+/* task cards */
+.tk-tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 2rem; }
+.tk-task {
+  display: flex; flex-direction: column; padding: 1rem 1.1rem 0.9rem; border-radius: 0.75rem;
+  border: 1px solid var(--color-background-border); border-top: 4px solid var(--tk-c);
+  background: var(--color-background-primary); scroll-margin-top: 4rem;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.tk-task:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.08); }
+.tk-task svg { width: 80px; height: 40px; margin-bottom: 0.4rem; overflow: visible; }
+.tk-task svg * { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tk-task svg .a { stroke: var(--tk-c); }
+.tk-task svg .b { stroke: var(--color-foreground-muted); }
+.tk-task svg .t { stroke: var(--color-foreground-muted); stroke-width: 1.4; }
+.tk-task svg .dash { stroke-dasharray: 3 3; }
+.tk-task svg .f { fill: var(--tk-c); stroke: none; }
+.tk-task svg .g { fill: var(--color-foreground-muted); stroke: none; }
+.tk-task svg .w { fill: var(--tk-c); stroke: none; opacity: 0.13; }
+.tk-task h3 { margin: 0; font-size: 1.05rem; }
+.tk-task p { margin: 0.25rem 0; font-size: 0.9rem; color: var(--color-foreground-secondary); }
+.tk-task .tk-n { font-size: 1.6rem; font-weight: 800; color: var(--tk-c); margin: 0.1rem 0 0.2rem; }
+.tk-task .tk-n small { font-size: 0.8rem; font-weight: 500; color: var(--color-foreground-muted); }
+.tk-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem !important; }
+.tk-chips span {
+  font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 999px;
+  background: var(--color-background-secondary); border: 1px solid var(--color-background-border);
+}
+.tk-links { margin-top: auto !important; padding-top: 0.6rem; display: flex; gap: 1rem; }
+.tk-links a { font-weight: 600; font-size: 0.88rem; text-decoration: none; color: var(--tk-c); }
+.tk-links a::after { content: " \2192"; }
+.tk-links a:hover { text-decoration: underline; }
+
+/* code tabs: slimmer labels in the brand colour */
+.tk-code-tabs > label.sd-tab-label { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
+.tk-code-tabs > input:checked + label.sd-tab-label { border-color: var(--tk-teal); color: var(--tk-teal); }
+
+/* highlights */
+.tk-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; margin: 0.8rem 0 1.8rem; }
+.tk-highlights div {
+  padding: 0.8rem 1rem; border-radius: 0.6rem;
+  background: var(--color-background-secondary); border-left: 3px solid var(--tk-teal);
+}
+.tk-highlights b { display: block; margin-bottom: 0.2rem; }
+.tk-highlights span { font-size: 0.92rem; color: var(--color-foreground-secondary); }
+
+
+/* university logos: on a white card, so that they stay readable in dark mode */
+.tk-affiliations {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem;
+  margin: 1rem auto 2rem; padding: 0.6rem 1.5rem; width: fit-content; max-width: 100%;
+}
+/* The logos are dark red on a transparent background: keep them on white in dark mode. */
+html[data-theme="dark"] .tk-affiliations { background: #fff; border-radius: 0.8rem; }
+.tk-affiliations a { display: block; line-height: 0; }
+.tk-affiliations img { width: auto; max-width: 100%; }
+.tk-affiliations img.tk-osu { height: 5.2rem; }
+.tk-affiliations img.tk-auth { height: 4.6rem; }
+
+@media (max-width: 62em) {
+  .tk-tasks { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 40em) {
+  table.autosummary td:first-child { white-space: normal; width: 45%; overflow-wrap: anywhere; }
+  .tk-tasks, .tk-highlights { grid-template-columns: 1fr; }
+  .tk-wordmark { font-size: 2.4rem; }
+}
