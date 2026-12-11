@@ -12,6 +12,14 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="Apache License 2.0"></a>
 </p>
 
+<p align="center">
+<b><a href="https://thedatumorg.github.io/pytskit/">Documentation</a></b> ·
+<a href="https://thedatumorg.github.io/pytskit/user_guide/index.html">User guide</a> ·
+<a href="https://thedatumorg.github.io/pytskit/api/index.html">API reference</a> ·
+<a href="https://pypi.org/project/pytskit/">PyPI</a> ·
+<a href="CHANGELOG.md">Changelog</a>
+</p>
+
 `pytskit` is a Python library for time series analysis. It covers **six core tasks**: classification, clustering, anomaly detection, forecasting, transformation and distance measurement. Its **272** algorithms range from classical statistics to deep networks and foundation models, all behind one scikit-learn style API. Practitioners can try many models with the same few lines of code, and researchers can compare them under the same conditions.
 
 - **Breadth and depth**: statistical, machine learning, deep learning and foundation models, plus 24 transforms
