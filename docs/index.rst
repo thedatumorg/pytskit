@@ -143,66 +143,105 @@ anomaly scores), so they drop into existing scikit-learn workflows.
 
       .. code-block:: python
 
-         from pytskit.utils import create_numpy_dataset
+         import numpy as np
          from pytskit.classification import RocketClassifier
 
+         # Two classes of noisy sine waves with different frequencies
          # X: (n_samples, n_channels, n_timepoints)
-         X_train, y_train, X_test, y_test = create_numpy_dataset(name="ArrowHead", path="data/Univariate_ts/")
+         rng = np.random.default_rng(0)
+         t = np.linspace(0, 1, 100)
+         y = np.arange(60) % 2
+         X = np.sin(2 * np.pi * (3 + 5 * y[:, None]) * t)[:, None, :] + 0.2 * rng.standard_normal((60, 1, 100))
+         X_train, X_test, y_train, y_test = X[:40], X[40:], y[:40], y[40:]
 
-         model = RocketClassifier(random_state=0)
+         model = RocketClassifier(n_kernels=500, random_state=0)
          model.fit(X_train, y_train)
-         y_pred = model.predict(X_test)
+         print("accuracy:", (model.predict(X_test) == y_test).mean())
 
    .. tab-item:: Clustering
 
       .. code-block:: python
 
+         import numpy as np
          from pytskit.transform import create_normalizer
          from pytskit.clustering import KMedoidsCluster
 
-         # X_train, X_test: (n_samples, n_channels, n_timepoints)
-         normalizer, X_train = create_normalizer("minmax", X_train)
-         X_test = normalizer.transform(X_test)
+         # Three groups of series: sine, square and sawtooth waves
+         # X: (n_samples, n_channels, n_timepoints)
+         rng = np.random.default_rng(0)
+         t = np.linspace(0, 4 * np.pi, 100)
+         shapes = [np.sin(t), np.sign(np.sin(t)), (t % (2 * np.pi)) / np.pi - 1]
+         y = np.arange(30) % 3
+         X = np.stack([shapes[k] for k in y])[:, None, :] + 0.1 * rng.standard_normal((30, 1, 100))
 
+         normalizer, X = create_normalizer("minmax", X)
+         np.random.seed(0)
          model = KMedoidsCluster(n_clusters=3)
-         model.fit(X_train)
-         clusters = model.predict(X_test)
+         model.fit(X)
+         print("clusters:", model.predict(X))
 
    .. tab-item:: Anomaly detection
 
       .. code-block:: python
 
+         import numpy as np
          from pytskit.utils import find_length_rank
          from pytskit.anomaly_detection import IForest, get_metrics
 
-         window = find_length_rank(data, rank=1)      # data: (n_timepoints, n_channels)
-         model = IForest(slidingWindow=window)
+         # A sine wave with a flat, noisy segment at 1200-1250
+         # data: (n_timepoints, n_channels)
+         rng = np.random.default_rng(0)
+         data = np.sin(2 * np.pi * np.arange(2000) / 50) + 0.1 * rng.standard_normal(2000)
+         data[1200:1250] = 0.1 * rng.standard_normal(50)
+         data = data.reshape(-1, 1)
+         label = np.zeros(2000, dtype=int)
+         label[1200:1250] = 1
+
+         window = find_length_rank(data, rank=1)
+         model = IForest(slidingWindow=window, random_state=0)
          model.fit(data)
          score = model.decision_function(data)
-         get_metrics(score, label, slidingWindow=window)   # AUC-ROC, AUC-PR, VUS-ROC, VUS-PR
+         results = get_metrics(score, label, slidingWindow=window)
+         print({name: round(float(results[name]), 3) for name in ["AUC-ROC", "VUS-ROC"]})
 
    .. tab-item:: Forecasting
 
       .. code-block:: python
 
+         import numpy as np
+         import pandas as pd
          from pytskit.forecasting import ArimaForecaster, evaluate_model
 
+         # Hourly series with a daily pattern; the last 24 hours are kept for testing
+         rng = np.random.default_rng(0)
+         n = np.arange(500)
+         df = pd.DataFrame({
+             "id": "A",
+             "date": pd.date_range("2024-01-01", periods=500, freq="h"),
+             "y": 10 * np.sin(2 * np.pi * n / 24) + rng.standard_normal(500),
+         })
+         train_df, test_df = df.iloc[:-24], df.iloc[-24:]
+
          model = ArimaForecaster(pred_len=24,
-                                 model_config={"model": "ARIMA", "order": [1, 1, 1]},
+                                 model_config={"model": "ARIMA", "order": [2, 0, 1]},
                                  dataset_config={"frequency": "h"})
-         model.fit(data_df=train_df)                  # columns: id, date, y
+         model.fit(data_df=train_df)
          pred_df = model.predict(context_df=train_df, return_type="dataframe")
-         evaluate_model(true_val=test_df[["y"]].to_numpy(), prediction=pred_df[["y"]].to_numpy(),
-                        selected_metrics=["mse", "mae"])
+         print(evaluate_model(true_val=test_df[["y"]].to_numpy(), prediction=pred_df[["y"]].to_numpy(),
+                              selected_metrics=["mse", "mae"]))
 
    .. tab-item:: Distance
 
       .. code-block:: python
 
+         import numpy as np
          from pytskit.distance import dtw_d_measure
 
-         # X: (n_samples, n_channels, n_timepoints)
-         D = dtw_d_measure(X[:5], X[5:10])            # 5 x 5 pairwise DTW distance matrix
+         # 10 random walks: (n_samples, n_channels, n_timepoints)
+         X = np.random.default_rng(0).standard_normal((10, 1, 100)).cumsum(axis=2)
+
+         D = dtw_d_measure(X[:5], X[5:])  # 5 x 5 pairwise DTW distance matrix
+         print(D.round(1))
 
 Highlights
 ----------
