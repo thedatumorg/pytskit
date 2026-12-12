@@ -16,18 +16,26 @@ concurrency:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    name: tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
+        # macos-latest runs on Apple Silicon. Intel Macs are not supported: PyTorch has no packages for them.
+        os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.10", "3.11", "3.12"]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      # On Linux the default PyTorch build includes CUDA. On macOS and Windows it is already CPU only.
       - name: Install the CPU build of PyTorch (much smaller than the default one)
+        if: runner.os == 'Linux'
         run: |
           grep -E "^torch(vision|audio)?==" requirements.txt > torch-requirements.txt
           pip install --no-cache-dir -r torch-requirements.txt --index-url https://download.pytorch.org/whl/cpu

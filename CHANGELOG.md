@@ -3,6 +3,19 @@
 All notable changes to `pytskit` are listed here. Versions follow [PEP 440](https://peps.python.org/pep-0440/):
 `0.1.0a2` is the second alpha version of `0.1.0`.
 
+## 0.1.0a3
+
+### Fixed
+
+- `pip install pytskit` failed on macOS, Windows and Linux on ARM, because `triton==3.0.0` was a dependency
+  and only exists for Linux on x86_64. `triton` is no longer listed: PyTorch installs it where it is available.
+
+### Added
+
+- The tests also run on macOS and Windows.
+- The installation guide lists the supported platforms. Intel Macs are not supported, because PyTorch no
+  longer publishes packages for them.
+
 ## 0.1.0a2
 
 ### Fixed

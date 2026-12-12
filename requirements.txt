@@ -9,7 +9,6 @@ scikit-learn==1.6.1
 torch==2.4.1
 torchvision==0.19.1
 torchaudio==2.4.1
-triton==3.0.0
 pytorch-lightning==2.5.5
 lightning==2.6.0
 torchmetrics==1.7.4
