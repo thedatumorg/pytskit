@@ -8,7 +8,7 @@
 
 ## Installation
 
-Python 3.10, 3.11 or 3.12 is required. We recommend a fresh environment, because `pytskit` pins the versions of PyTorch, transformers and other packages; a full install takes about 8 GB.
+Python 3.10, 3.11 or 3.12 is required. `pytskit` installs on Linux (x86_64 and ARM64), macOS on Apple Silicon and Windows. Intel Macs are not supported, because PyTorch no longer publishes packages for them. We recommend a fresh environment, because `pytskit` pins the versions of PyTorch, transformers and other packages; a full install takes about 8 GB.
 
 ```bash
 pip install pytskit
