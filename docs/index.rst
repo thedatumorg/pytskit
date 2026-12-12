@@ -164,19 +164,20 @@ anomaly scores), so they drop into existing scikit-learn workflows.
 
          import numpy as np
          from pytskit.transform import create_normalizer
-         from pytskit.clustering import KMedoidsCluster
+         from pytskit.clustering import KShapeCluster
 
-         # Three groups of series: sine, square and sawtooth waves
+         # Three groups of series: sine waves with 1, 3 and 8 cycles
          # X: (n_samples, n_channels, n_timepoints)
          rng = np.random.default_rng(0)
-         t = np.linspace(0, 4 * np.pi, 100)
-         shapes = [np.sin(t), np.sign(np.sin(t)), (t % (2 * np.pi)) / np.pi - 1]
+         t = np.linspace(0, 2 * np.pi, 100)
          y = np.arange(30) % 3
-         X = np.stack([shapes[k] for k in y])[:, None, :] + 0.1 * rng.standard_normal((30, 1, 100))
+         X = np.sin(np.array([1, 3, 8])[y][:, None] * t)[:, None, :] + 0.1 * rng.standard_normal((30, 1, 100))
 
-         normalizer, X = create_normalizer("minmax", X)
+         normalizer, X = create_normalizer("zscore", X)  # k-Shape compares z-normalized shapes
+         X = X[:, 0, :]  # for univariate data, KShapeCluster takes (n_samples, n_timepoints)
+
          np.random.seed(0)
-         model = KMedoidsCluster(n_clusters=3)
+         model = KShapeCluster(n_clusters=3)
          model.fit(X)
          print("clusters:", model.predict(X))
 
@@ -235,13 +236,13 @@ anomaly scores), so they drop into existing scikit-learn workflows.
       .. code-block:: python
 
          import numpy as np
-         from pytskit.distance import dtw_d_measure
+         from pytskit.distance import sbd_d_measure
 
          # 10 random walks: (n_samples, n_channels, n_timepoints)
          X = np.random.default_rng(0).standard_normal((10, 1, 100)).cumsum(axis=2)
 
-         D = dtw_d_measure(X[:5], X[5:])  # 5 x 5 pairwise DTW distance matrix
-         print(D.round(1))
+         D = sbd_d_measure(X[:5], X[5:])  # 5 x 5 pairwise shape-based distance (SBD) matrix
+         print(D.round(3))
 
 Highlights
 ----------
