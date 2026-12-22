@@ -112,9 +112,8 @@ A few models need code that `pytskit` does not ship, because the original licenc
 
 ## Meet The Team
 
-Core developers:
-
 <p>
+<a href="https://github.com/johnpaparrizos"><img src="https://github.com/johnpaparrizos.png?size=120" width="60" height="60" alt="johnpaparrizos" title="johnpaparrizos"></a>
 <a href="https://github.com/Ivan-Fan"><img src="https://github.com/Ivan-Fan.png?size=120" width="60" height="60" alt="Ivan-Fan" title="Ivan-Fan"></a>
 <a href="https://github.com/Yusen-Peng"><img src="https://github.com/Yusen-Peng.png?size=120" width="60" height="60" alt="Yusen-Peng" title="Yusen-Peng"></a>
 <a href="https://github.com/tomaszfrelek2"><img src="https://github.com/tomaszfrelek2.png?size=120" width="60" height="60" alt="tomaszfrelek2" title="tomaszfrelek2"></a>
@@ -123,9 +122,15 @@ Core developers:
 <a href="https://github.com/mkikta"><img src="https://github.com/mkikta.png?size=120" width="60" height="60" alt="mkikta" title="mkikta"></a>
 </p>
 
-Corresponding author:
+Core developers:
 
 - Dr. John Paparrizos (paparrizos.1@osu.edu)
+- Fan Yang
+- Yusen Peng
+- Tomasz Frelek
+- Frank Li
+- Qiao Xiao
+- Mark Kikta
 
 ## Citation
 
